@@ -1,0 +1,117 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: 'Live HTTPS URL of your published AARK AI app (keeps server-side AI & Firebase working)'
+        required: true
+        type: string
+        default: 'https://ais-pre-ilc337tms3jyextessplq3-1064014481503.europe-west2.run.app'
+      app_name:
+        description: 'Android app display name'
+        required: false
+        type: string
+        default: 'AARK AI'
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Capacitor shell pointing to live HTTPS server
+        env:
+          APP_URL: ${{ inputs.app_url }}
+          APP_NAME: ${{ inputs.app_name }}
+        run: |
+          set -euo pipefail
+          case "$APP_URL" in
+            https://*) ;;
+            *)
+              echo "Error: app_url must start with https://" >&2
+              exit 1
+              ;;
+          esac
+
+          mkdir -p android-wrapper/www
+          if [ -f public/offline.html ]; then
+            cp public/offline.html android-wrapper/www/index.html
+          else
+            printf '<!doctype html><html><body><p>Please connect to the internet to use AARK AI.</p></body></html>' > android-wrapper/www/index.html
+          fi
+          if [ -f public/pwa-512x512.png ]; then
+            cp public/pwa-512x512.png android-wrapper/www/icon.png
+          fi
+
+          cd android-wrapper
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+
+          node -e '
+            const fs = require("fs");
+            const cfg = {
+              appId: "ai.aark.roblox",
+              appName: process.env.APP_NAME || "AARK AI",
+              webDir: "www",
+              server: {
+                url: process.env.APP_URL,
+                cleartext: false,
+                androidScheme: "https"
+              },
+              android: {
+                allowMixedContent: false,
+                backgroundColor: "#14272b"
+              }
+            };
+            fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
+          '
+
+          npx cap add android
+
+          # Apply AARK AI icon to launcher resources if ImageMagick is available
+          if [ -f www/icon.png ] && command -v convert >/dev/null 2>&1; then
+            for dir in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+              name="${dir%%:*}"
+              size="${dir##*:}"
+              target="android/app/src/main/res/mipmap-${name}"
+              if [ -d "$target" ]; then
+                convert www/icon.png -resize "${size}x${size}" "$target/ic_launcher.png"
+                convert www/icon.png -resize "${size}x${size}" "$target/ic_launcher_round.png"
+              fi
+            done
+          fi
+
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          set -euo pipefail
+          cd android-wrapper/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aark-ai-android-apk
+          path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

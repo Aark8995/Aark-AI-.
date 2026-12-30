@@ -1,0 +1,6 @@
+{
+  "name": "AARK AI",
+  "description": "Independent bilingual (Persian & English) AI workspace for Roblox game developers featuring Luau coding, blueprint building with approval, Image Studio, Multi-AI orchestration, Roblox Studio Bridge, and PWA offline support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

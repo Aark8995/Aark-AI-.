@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AARK AI — Offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #14272b;
+        color: #e6eef0;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 24px;
+        text-align: center;
+      }
+      .card {
+        max-width: 440px;
+        padding: 32px;
+        border: 1px solid #2b4a51;
+        border-radius: 12px;
+        background: #1a3237;
+      }
+      h1 {
+        margin: 16px 0 8px;
+        font-size: 22px;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #a9c1c6;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      button {
+        background: #f5c120;
+        color: #14272b;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <svg width="56" height="56" viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" rx="96" fill="#0f2024"/>
+        <polygon points="156,144 356,144 402,356 110,356" fill="#f5c120"/>
+        <rect x="172" y="232" width="58" height="36" rx="4" fill="#d8f3ff"/>
+        <rect x="282" y="232" width="58" height="36" rx="4" fill="#bae6fd"/>
+      </svg>
+      <h1>You are offline / آفلاین هستید</h1>
+      <p>
+        Cached AARK AI interface files are available, and you can retry once your internet connection returns. Online AI chat, image generation, and Multi-AI requests require an active connection.
+      </p>
+      <p dir="rtl">
+        بخش‌های ذخیره‌شده رابط کاربری در دسترس است. برای استفاده از هوش مصنوعی، استودیوی تصویر و فضای چندمدلی نیاز به اتصال اینترنت دارید.
+      </p>
+      <button onclick="location.reload()">Try again / تلاش مجدد</button>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Pixelify Sans", "Vazirmatn", sans-serif;
+  --font-sans: "DM Sans", "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: "Vazirmatn", "DM Sans", system-ui, sans-serif;
+}
+
+.aark-dot-grid {
+  background-color: #14272b;
+  background-image: radial-gradient(rgba(148, 195, 206, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .aark-dot-grid {
+  background-color: #0b181b;
+  background-image: radial-gradient(rgba(148, 195, 206, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.aark-blueprint-grid {
+  background-color: #122428;
+  background-image: radial-gradient(rgba(120, 190, 206, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.font-display-aark {
+  font-family: "Pixelify Sans", "Vazirmatn", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .font-display-aark {
+  font-family: "Vazirmatn", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
